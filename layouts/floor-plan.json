@@ -1,0 +1,236 @@
+{
+  "format": "drop-the-furniture",
+  "version": 1,
+  "unit": "cm",
+  "name": "도면으로 만든 집 배치",
+  "data": {
+    "spaces": [
+      {
+        "id": "hallway-1",
+        "kind": "hallway",
+        "name": "현관",
+        "x": 12,
+        "z": 51,
+        "width": 282,
+        "depth": 148,
+        "height": 240
+      },
+      {
+        "id": "room-1",
+        "kind": "room",
+        "name": "거실·중앙 복도·주방",
+        "x": 12,
+        "z": 12,
+        "width": 552,
+        "depth": 1002,
+        "height": 240,
+        "vertices": [
+          {
+            "x": 294,
+            "z": 0
+          },
+          {
+            "x": 552,
+            "z": 0
+          },
+          {
+            "x": 552,
+            "z": 612
+          },
+          {
+            "x": 432,
+            "z": 612
+          },
+          {
+            "x": 432,
+            "z": 1002
+          },
+          {
+            "x": 0,
+            "z": 1002
+          },
+          {
+            "x": 0,
+            "z": 664
+          },
+          {
+            "x": 159,
+            "z": 664
+          },
+          {
+            "x": 159,
+            "z": 499
+          },
+          {
+            "x": 294,
+            "z": 499
+          }
+        ]
+      },
+      {
+        "id": "room-2",
+        "kind": "room",
+        "name": "왼쪽 침실",
+        "x": 12,
+        "z": 211,
+        "width": 282,
+        "depth": 288,
+        "height": 240
+      },
+      {
+        "id": "room-3",
+        "kind": "room",
+        "name": "위쪽 침실",
+        "x": 576,
+        "z": 96,
+        "width": 282,
+        "depth": 288,
+        "height": 240
+      },
+      {
+        "id": "room-4",
+        "kind": "room",
+        "name": "위쪽 발코니",
+        "x": 576,
+        "z": 12,
+        "width": 282,
+        "depth": 72,
+        "height": 240
+      },
+      {
+        "id": "room-6",
+        "kind": "room",
+        "name": "중앙 욕실",
+        "x": 576,
+        "z": 396,
+        "width": 148,
+        "depth": 228,
+        "height": 240
+      },
+      {
+        "id": "room-7",
+        "kind": "room",
+        "name": "오른쪽 욕실",
+        "x": 736,
+        "z": 456,
+        "width": 122,
+        "depth": 168,
+        "height": 240
+      },
+      {
+        "id": "room-8",
+        "kind": "room",
+        "name": "큰 침실",
+        "x": 456,
+        "z": 636,
+        "width": 402,
+        "depth": 378,
+        "height": 240
+      },
+      {
+        "id": "room-9",
+        "kind": "room",
+        "name": "아래쪽 발코니",
+        "x": 12,
+        "z": 1026,
+        "width": 846,
+        "depth": 132,
+        "height": 240,
+        "vertices": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 846,
+            "z": 0
+          },
+          {
+            "x": 846,
+            "z": 108
+          },
+          {
+            "x": 432,
+            "z": 108
+          },
+          {
+            "x": 432,
+            "z": 132
+          },
+          {
+            "x": 0,
+            "z": 132
+          }
+        ]
+      }
+    ],
+    "addedWalls": [],
+    "doors": [
+      {
+        "id": "door-1",
+        "hostId": "hallway-1:west",
+        "offset": 4,
+        "width": 90,
+        "height": 210,
+        "hinge": "start",
+        "swing": 1
+      },
+      {
+        "id": "door-2",
+        "hostId": "hallway-1:east",
+        "offset": 63,
+        "width": 85,
+        "height": 210,
+        "hinge": "end",
+        "swing": -1
+      },
+      {
+        "id": "door-3",
+        "hostId": "room-2:south",
+        "offset": 197,
+        "width": 85,
+        "height": 210,
+        "hinge": "end",
+        "swing": -1
+      },
+      {
+        "id": "door-4",
+        "hostId": "room-1:edge-2",
+        "offset": 287,
+        "width": 85,
+        "height": 210,
+        "hinge": "end",
+        "swing": 1
+      },
+      {
+        "id": "door-5",
+        "hostId": "room-1:edge-2",
+        "offset": 534,
+        "width": 75,
+        "height": 210,
+        "hinge": "end",
+        "swing": 1
+      },
+      {
+        "id": "door-6",
+        "hostId": "room-1:edge-3",
+        "offset": 16,
+        "width": 90,
+        "height": 210,
+        "hinge": "start",
+        "swing": 1
+      },
+      {
+        "id": "door-7",
+        "hostId": "room-7:south",
+        "offset": 2,
+        "width": 75,
+        "height": 210,
+        "hinge": "start",
+        "swing": -1
+      }
+    ],
+    "furniture": [],
+    "opacity": 34
+  }
+}

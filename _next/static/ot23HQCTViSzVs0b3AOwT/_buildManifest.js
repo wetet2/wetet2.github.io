@@ -11,9 +11,6 @@ self.__BUILD_MANIFEST = {
   "/b": [
     "static/chunks/028x07namqnqj.js"
   ],
-  "/c": [
-    "static/chunks/14eocxb_czjd4.js"
-  ],
   "/d": [
     "static/chunks/10~-zk0lf_~gl.js"
   ],
@@ -43,7 +40,6 @@ self.__BUILD_MANIFEST = {
     "/_error",
     "/a",
     "/b",
-    "/c",
     "/d",
     "/e",
     "/g",
