@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>십분의 평화</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #eef4df; color: #33482c; font: 600 1rem system-ui, sans-serif; }
+    #player { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; background: #e2edcf; touch-action: none; }
+    .message { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+      gap: .9rem; padding: 1.5rem; text-align: center; background: #eef4df; }
+    [hidden] { display: none; }
+    h1, p { margin: 0; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.65rem); }
+    progress { width: min(18rem, 68vw); accent-color: #56863e; }
+    a { color: #315b27; }
+    #landscape { display: none; }
+    @media (orientation: portrait) {
+      #landscape { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <main id="player">
+    <canvas id="unity-canvas" tabindex="0"></canvas>
+    <section class="message" id="loading" aria-live="polite">
+      <h1 id="title">십분의 평화</h1>
+      <p id="status">게임을 불러오는 중이에요</p>
+      <progress id="progress" max="1" value="0" aria-labelledby="status"></progress>
+      <a id="home" href="../" hidden>홈으로 돌아가기</a>
+    </section>
+    <p id="landscape" class="message">화면을 가로로 돌려 주세요.</p>
+  </main>
+  <script>
+    const korean = (navigator.language || "").toLowerCase().startsWith("ko");
+    const translate = (ko, en) => korean ? ko : en;
+    const title = translate("십분의 평화", "Ten Minutes of Peace");
+    document.documentElement.lang = korean ? "ko" : "en";
+    document.title = title;
+    document.getElementById("title").textContent = title;
+    document.getElementById("landscape").textContent = translate("화면을 가로로 돌려 주세요.", "Turn your device sideways to play.");
+    const canvas = document.getElementById("unity-canvas");
+    canvas.setAttribute("aria-label", title);
+    const overlay = document.getElementById("loading");
+    const progressBar = document.getElementById("progress");
+    const status = document.getElementById("status");
+    const home = document.getElementById("home");
+    status.textContent = translate("게임을 불러오는 중이에요", "Loading the game…");
+    home.textContent = translate("홈으로 돌아가기", "Back to Home");
+
+    const config = {
+      dataUrl: "Build/b715e526328cf1af4f5a61d130430a4b.data.unityweb",
+      frameworkUrl: "Build/e57bd79bdb7aa9fd578cb4e86ec40389.framework.js.unityweb",
+      codeUrl: "Build/e8262635bcb4cf1091101341fa80c026.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      fullscreenElementID: "player",
+      companyName: "Peace Park",
+      productName: "유아용 게임 십분의 평화",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    };
+    function showLoadError(error) {
+      console.error(error);
+      status.textContent = translate("게임을 열지 못했어요. 페이지를 새로고침해 주세요.",
+        "The game couldn't start. Please refresh the page.");
+      progressBar.hidden = true;
+      home.hidden = false;
+    }
+
+    const dataPartCount = 4;
+    async function startGame() {
+      let dataBlobUrl;
+      try {
+        if (dataPartCount) {
+          let completed = 0;
+          const parts = await Promise.all(Array.from({ length: dataPartCount }, async (_, index) => {
+            const response = await fetch(config.dataUrl + ".part" + index);
+            if (!response.ok) throw new Error("Game data download failed (" + response.status + ")");
+            const part = await response.blob();
+            progressBar.value = .55 * ++completed / dataPartCount;
+            return part;
+          }));
+          dataBlobUrl = URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
+          config.dataUrl = dataBlobUrl;
+          config.cacheControl = () => "no-store";
+        }
+        await createUnityInstance(canvas, config, progress => {
+          progressBar.value = dataPartCount ? .55 + .45 * progress : progress;
+        });
+        overlay.hidden = true;
+      } catch (error) {
+        showLoadError(error);
+      } finally {
+        if (dataBlobUrl) URL.revokeObjectURL(dataBlobUrl);
+      }
+    }
+
+    const loader = document.createElement("script");
+    loader.src = "Build/12ee230f714186aa273d74658188b424.loader.js";
+    loader.onerror = showLoadError;
+    loader.onload = startGame;
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
