@@ -1,7 +1,4 @@
 self.__BUILD_MANIFEST = {
-  "/": [
-    "static/chunks/0ita8dan-hpr~.js"
-  ],
   "/_error": [
     "static/chunks/0iktxv_e0ydpw.js"
   ],
@@ -35,7 +32,6 @@ self.__BUILD_MANIFEST = {
     "fallback": []
   },
   "sortedPages": [
-    "/",
     "/_app",
     "/_error",
     "/a",
