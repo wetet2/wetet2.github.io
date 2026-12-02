@@ -1,0 +1,411 @@
+{
+  "format": "drop-the-furniture",
+  "version": 1,
+  "unit": "cm",
+  "name": "샘플 · 아파트 추천 배치",
+  "data": {
+    "spaces": [
+      {
+        "id": "hallway-2",
+        "kind": "hallway",
+        "name": "현관",
+        "x": 12,
+        "z": 486,
+        "width": 142,
+        "depth": 148,
+        "height": 240
+      },
+      {
+        "id": "hallway-1",
+        "kind": "hallway",
+        "name": "주방 옆 공간",
+        "x": 76,
+        "z": 12,
+        "width": 218,
+        "depth": 162,
+        "height": 240,
+        "vertices": [
+          {
+            "x": 66,
+            "z": 0
+          },
+          {
+            "x": 218,
+            "z": 0
+          },
+          {
+            "x": 218,
+            "z": 162
+          },
+          {
+            "x": 0,
+            "z": 162
+          },
+          {
+            "x": 0,
+            "z": 35
+          },
+          {
+            "x": 66,
+            "z": 35
+          }
+        ]
+      },
+      {
+        "id": "room-1",
+        "kind": "room",
+        "name": "거실",
+        "x": 12,
+        "z": 12,
+        "width": 552,
+        "depth": 1002,
+        "height": 240,
+        "vertices": [
+          {
+            "x": 294,
+            "z": 0
+          },
+          {
+            "x": 552,
+            "z": 0
+          },
+          {
+            "x": 552,
+            "z": 612
+          },
+          {
+            "x": 432,
+            "z": 612
+          },
+          {
+            "x": 432,
+            "z": 1002
+          },
+          {
+            "x": 0,
+            "z": 1002
+          },
+          {
+            "x": 0,
+            "z": 634
+          },
+          {
+            "x": 154,
+            "z": 634
+          },
+          {
+            "x": 154,
+            "z": 474
+          },
+          {
+            "x": 294,
+            "z": 474
+          }
+        ]
+      },
+      {
+        "id": "room-2",
+        "kind": "room",
+        "name": "왼쪽 침실",
+        "x": 12,
+        "z": 186,
+        "width": 282,
+        "depth": 288,
+        "height": 240
+      },
+      {
+        "id": "room-3",
+        "kind": "room",
+        "name": "오른쪽 위 침실",
+        "x": 576,
+        "z": 12,
+        "width": 282,
+        "depth": 372,
+        "height": 240
+      },
+      {
+        "id": "room-5",
+        "kind": "room",
+        "name": "중앙 욕실",
+        "x": 576,
+        "z": 396,
+        "width": 143,
+        "depth": 228,
+        "height": 240
+      },
+      {
+        "id": "room-6",
+        "kind": "room",
+        "name": "큰 침실 욕실",
+        "x": 731,
+        "z": 486,
+        "width": 127,
+        "depth": 138,
+        "height": 240
+      },
+      {
+        "id": "room-7",
+        "kind": "room",
+        "name": "큰 침실",
+        "x": 456,
+        "z": 636,
+        "width": 402,
+        "depth": 378,
+        "height": 240
+      },
+      {
+        "id": "room-8",
+        "kind": "room",
+        "name": "아래쪽 발코니",
+        "x": 12,
+        "z": 1026,
+        "width": 749,
+        "depth": 132,
+        "height": 240,
+        "vertices": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 749,
+            "z": 0
+          },
+          {
+            "x": 749,
+            "z": 102
+          },
+          {
+            "x": 432,
+            "z": 102
+          },
+          {
+            "x": 432,
+            "z": 132
+          },
+          {
+            "x": 0,
+            "z": 132
+          }
+        ]
+      },
+      {
+        "id": "room-9",
+        "kind": "room",
+        "name": "발코니 끝 공간",
+        "x": 773,
+        "z": 1026,
+        "width": 85,
+        "depth": 102,
+        "height": 240
+      }
+    ],
+    "addedWalls": [],
+    "doors": [
+      {
+        "id": "door-1",
+        "hostId": "hallway-1:edge-4",
+        "offset": 10,
+        "width": 82,
+        "height": 210,
+        "hinge": "start",
+        "swing": 1
+      },
+      {
+        "id": "door-2",
+        "hostId": "hallway-1:edge-2",
+        "offset": 86,
+        "width": 75,
+        "height": 210,
+        "hinge": "end",
+        "swing": -1
+      },
+      {
+        "id": "door-3",
+        "hostId": "room-2:south",
+        "offset": 207,
+        "width": 72,
+        "height": 210,
+        "hinge": "end",
+        "swing": -1
+      },
+      {
+        "id": "door-4",
+        "hostId": "room-3:west",
+        "offset": 288,
+        "width": 80,
+        "height": 210,
+        "hinge": "end",
+        "swing": 1
+      },
+      {
+        "id": "door-5",
+        "hostId": "room-5:west",
+        "offset": 147,
+        "width": 78,
+        "height": 210,
+        "hinge": "end",
+        "swing": 1
+      },
+      {
+        "id": "door-6",
+        "hostId": "room-7:north",
+        "offset": 2,
+        "width": 78,
+        "height": 210,
+        "hinge": "start",
+        "swing": 1
+      },
+      {
+        "id": "door-7",
+        "hostId": "room-6:south",
+        "offset": 2,
+        "width": 72,
+        "height": 210,
+        "hinge": "start",
+        "swing": -1
+      },
+      {
+        "id": "door-8",
+        "hostId": "room-9:west",
+        "offset": 20,
+        "width": 80,
+        "height": 210,
+        "hinge": "end",
+        "swing": -1
+      },
+      {
+        "id": "door-9",
+        "hostId": "hallway-2:west",
+        "offset": 29,
+        "width": 90,
+        "height": 210,
+        "hinge": "start",
+        "swing": 1
+      },
+      {
+        "id": "door-10",
+        "passage": true,
+        "hostId": "hallway-2:east",
+        "offset": 0,
+        "width": 148,
+        "height": 240,
+        "hinge": "end",
+        "swing": 1
+      }
+    ],
+    "furniture": [
+      {
+        "id": "furniture-1",
+        "kind": "sofa",
+        "width": 180,
+        "depth": 85,
+        "height": 85,
+        "x": 60.5,
+        "z": 827,
+        "angle": 270
+      },
+      {
+        "id": "furniture-2",
+        "kind": "storage",
+        "width": 100,
+        "depth": 40,
+        "height": 45,
+        "x": 419,
+        "z": 827,
+        "angle": 90
+      },
+      {
+        "id": "furniture-3",
+        "kind": "bed",
+        "width": 150,
+        "depth": 200,
+        "height": 50,
+        "x": 95,
+        "z": 290,
+        "angle": 0
+      },
+      {
+        "id": "furniture-4",
+        "kind": "desk",
+        "width": 180,
+        "depth": 65,
+        "height": 75,
+        "x": 673,
+        "z": 49,
+        "angle": 0
+      },
+      {
+        "id": "furniture-5",
+        "kind": "desk",
+        "width": 120,
+        "depth": 60,
+        "height": 75,
+        "x": 824,
+        "z": 177,
+        "angle": 90
+      },
+      {
+        "id": "furniture-6",
+        "kind": "desk",
+        "width": 80,
+        "depth": 45,
+        "height": 75,
+        "x": 831.5,
+        "z": 296,
+        "angle": 90
+      },
+      {
+        "id": "furniture-7",
+        "kind": "wardrobe",
+        "width": 90,
+        "depth": 60,
+        "height": 200,
+        "x": 825,
+        "z": 690,
+        "angle": 90
+      },
+      {
+        "id": "furniture-8",
+        "kind": "wardrobe",
+        "width": 90,
+        "depth": 60,
+        "height": 200,
+        "x": 825,
+        "z": 780,
+        "angle": 90
+      },
+      {
+        "id": "furniture-9",
+        "kind": "wardrobe",
+        "width": 90,
+        "depth": 60,
+        "height": 200,
+        "x": 825,
+        "z": 870,
+        "angle": 90
+      },
+      {
+        "id": "furniture-10",
+        "kind": "wardrobe",
+        "width": 90,
+        "depth": 60,
+        "height": 200,
+        "x": 825,
+        "z": 960,
+        "angle": 90
+      },
+      {
+        "id": "furniture-11",
+        "kind": "bed",
+        "width": 150,
+        "depth": 200,
+        "height": 50,
+        "x": 561,
+        "z": 867,
+        "angle": 270
+      }
+    ],
+    "opacity": 34
+  }
+}
